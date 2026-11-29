@@ -1,6 +1,6 @@
 # Stecord — Privacy Policy
 
-_Last updated: 24 November 2026. Stecord is not released yet; this policy describes the app as it is built today and may change before release._
+_Last updated: 29 November 2026. Stecord is not released yet; this policy describes the app as it is built today and may change before release._
 
 Stecord is an iOS app and iMessage extension that records short square
 video notes and can hide a short text inside a video, on the device,
@@ -45,11 +45,18 @@ is operated by Apple and outside Stecord's control.
 Apart from purchases (see Purchases), Stecord reaches the network only
 for maps, and only after you tap:
 
-- **Pick on Map**, when you add a place: Apple loads the map for the area
-  you are looking at, and a search sends what you type to Apple.
-- **Show map**, when you read a place: Apple receives the area around the
-  place, from your IP address. Stecord asks each time; "Always show maps",
-  or the switch in Settings → Maps, turns the question off.
+- **Pick on Map**, when you add a place: Stecord first asks, as it does
+  before showing a map; "Always show maps" there also covers the maps in
+  messages you read. Once you agree, Apple Maps loads the map you look at,
+  and what you type in its search goes to Apple as you type. Its "My
+  location" button shows where you are while the map is open.
+- **Current Location**, when you add a place: iOS asks your permission the
+  first time, then gives Stecord your position once. Stecord writes it into
+  your hidden text as coordinates and keeps no other copy.
+- **Show map**, when you read a hidden message that has a place: Stecord
+  asks Apple Maps for a picture of about one kilometre around it. Until you
+  agree, nothing is requested, unless you chose "Always show maps" on either
+  question or turned on "Show maps without asking" in Settings.
 - A tap on a map that is shown opens it in a browser sheet: Apple Maps'
   website for a place added in Stecord, or the sender's own map link
   (Google Maps, for example) if the message carried one. That site then
