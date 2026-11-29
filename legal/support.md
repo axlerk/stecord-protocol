@@ -1,6 +1,6 @@
 # Stecord — Support
 
-_Last updated: 20 November 2026. Stecord is not released yet; this page describes the app as it is built today._
+_Last updated: 28 November 2026. Stecord is not released yet; this page describes the app as it is built today._
 
 ## What is Stecord?
 

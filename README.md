@@ -71,7 +71,7 @@ How a clip reaches the recipient is outside the wire format: the reference
 decoder takes the bytes of a `.mov` from any source. The app inserts the
 file as an attachment (`MSConversation.insertAttachment`). Two rules keep a
 clip intact on the way: a `.mov`, not an `.mp4` (every `.mp4` tried was
-re-encoded), and well under 40 MB (the app stops recording at 11 MB). What
+re-encoded), and well under 40 MB (the app stops recording at 21 MB). What
 was measured about delivery is in the threat model, §3.4.
 
 ## Threat model and reports
