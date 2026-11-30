@@ -54,17 +54,23 @@ for maps, and only after you tap:
   first time, then gives Stecord your position once. Stecord writes it into
   your hidden text as coordinates and keeps no other copy.
 - **Show map**, when you read a hidden message that has a place: Stecord
-  asks Apple Maps for a picture of about one kilometre around it. Until you
-  agree, nothing is requested, unless you chose "Always show maps" on either
-  question or turned on "Show maps without asking" in Settings.
-- A tap on a map that is shown opens it in a browser sheet: Apple Maps'
-  website for a place added in Stecord, or the sender's own map link
-  (Google Maps, for example) if the message carried one. That site then
-  receives the request, from your IP address.
-- **A place in a hidden message**, when you tap it: coordinates written
-  in a hidden message are a link, and a tap opens Apple Maps' website in a
-  browser sheet, without the "Show map" question. Apple then receives the
-  request, from your IP address.
+  asks Apple Maps for a picture of about one kilometre around it. Tapping the
+  coordinates in the hidden message asks the same question. Until you agree,
+  nothing is requested, unless you chose "Always show maps" on either question
+  or turned on "Show maps without asking" in Settings. A map link from Apple
+  Maps, Google Maps, Yandex Maps or Waze stays plain text; if it carries
+  coordinates it gets the same card.
+- **Open in Maps**, a button under the map once it is shown: Stecord opens for
+  a moment and passes the place's coordinates to the Maps app, never the
+  address of a link from another map site.
+
+Any other web address inside a hidden message stays plain text and opens
+nothing.
+
+Apple sees these map requests from your IP address, as it does for any app
+that shows a map. To keep a place away from Apple, leave "Show maps without
+asking" off and answer Cancel when Stecord asks. Copy, on the same card, puts
+the coordinates on this device's pasteboard and sends nothing.
 
 Stecord never sends the rest of the hidden text to Apple or to anyone
 else.
