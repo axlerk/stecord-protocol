@@ -312,36 +312,56 @@ next and nothing sent before.
 Stecord has no server and no accounts, and its code calls no analytics or
 tracking service: it imports Apple's frameworks, nothing else (read
 2026-11-20). Purchases go through Apple's App Store. A link in a revealed
-text is plain text and opens nothing; the exceptions are a place, which opens
-when its shown map is tapped, and a `geo:` place written in the text, which is
-also a tappable link (below).
+text is plain text and opens nothing; the exception is a `geo:` place
+written in the text, which is a link that asks before any map (below).
 
-**A map reaches Apple Maps only when you ask.** Apart from Apple's App Store
-for prices and purchases, the app reaches the network only for maps, and
-only after a tap: its own requests go to Apple's map servers, through
-MapKit, and a tap on a shown map opens a web page in the system's browser
-sheet. When a revealed text holds a place (`geo:lat,lon`, or a map link with
-coordinates in it), the reading screen shows the coordinates and a "Show
-map" button; nothing is requested before that tap, and the tap asks first.
-After "Show map" Apple's map servers receive the area around the place (a
-0.01° view), from the reader's IP, at that moment; the message itself is not
-sent. "Always show maps" on that question, or the switch in Settings, draws
-the map as soon as the message is read. A tap on a shown map opens it in a
-browser sheet: maps.apple.com for a place added in Stecord, or the sender's
-own map link (Google Maps, for example) when the message carried one, and
-that site then sees the reader's request. The `geo:` text of a place is
-itself a link: a tap on it opens maps.apple.com for that place in the same
-sheet, without the "Show map" question (owner, 2026-11-24: a tap on a link is
-the person asking for the map; port from Stiger c26e914). On the sending side, "Pick on Map"
-loads map tiles for the area shown, and its search sends what is typed to
-Apple; "Current Location", and the location button on the Pick on Map
-screen, ask for the location permission on first use. Current Location reads
-one position, rounded to five decimals (about 1 m), which goes only into the
-hidden text. Stecord sends the coordinates nowhere itself. For a message
-that *is* a place, the area Apple sees is most of what it says; to keep a
-place away from Apple, do not tap "Show map" or the `geo:` link, or send it as plain text. (The
-code paths are those of Stiger and Stecho, map on tap, 2026-11-21; what
-MapKit sends was checked in Stecho that day, not measured for Stecord.)
+**A map reaches Apple Maps only when you ask.** When a revealed text holds
+coordinates (`geo:`, or a map link with coordinates in it), the reading
+screen shows them on a card with a "Show map" button and a Copy button.
+Nothing is requested before the person agrees: a tap on "Show map" and a
+tap on the `geo:` link in the text ask the same question (owner,
+2026-11-24: one consent for the link and the button). After "Show map"
+Apple's map servers receive the area around the coordinates (a 0.01° view),
+from the reader's IP, at that moment; the message itself is not sent.
+"Always show maps" on that question, or the switch in Settings, draws the
+map as soon as a message is read. Copy puts the card's digits on this
+device's pasteboard only (not Universal Clipboard) and sends nothing.
+Nothing in the reveal opens in an in-app browser. Once the map is shown,
+only the "Open in Maps" button hands the place on (owner, 2026-11-24): a
+tap on the map or on the `geo:` link does nothing more. A Messages
+extension cannot open another app (`extensionContext.open` always opened
+the containing app, measured for Stypo, iPhone 17 simulator, iOS 27.0,
+2026-11-24; not repeated for Stecord†), so the button opens Stecord with
+`stecord://map?ll=<lat>,<lon>` and Stecord opens a `maps.apple.com` address
+it builds from those two numbers (`PlaceHopLink`). Stecord shows for a
+moment on the way. The app accepts nothing else on that link, so the hop
+cannot open an address from a message. A map link from Google, Yandex or
+Waze opens Apple Maps at its coordinates, never the sender's address. Any
+other kind of link does nothing.
+
+**Attaching a place talks to Apple too, after the same question.** "Pick on
+Map" asks the reader's question first, with the same "Always show maps"
+setting; before the answer no map view exists and nothing is searched
+(owner, 2026-11-24). Once the picker is open it loads Apple's map tiles for
+the area shown, and typing in its search field sends what is typed to Apple.
+"Current Location" shows no map: it asks for permission the first time,
+then makes one location request through Core Location, and the position,
+rounded to five decimals (about 1 m), goes only into the hidden text. What
+Core Location sends to Apple for that one fix is not documented: Apple's
+pages say Location Services uses GPS, Bluetooth and "crowd-sourced Wi-Fi
+hotspot and cell tower locations", and that a device with Location Services
+on periodically sends the locations of nearby hotspots and towers to Apple,
+anonymously (Apple, Location Services & Privacy,
+apple.com/legal/privacy/data/en/location-services, read for Stypo
+2026-11-24); they say nothing about a single app's request. All of this
+comes from the sender's IP. Stecord itself sends the coordinates nowhere:
+they become ordinary text in the hidden message.
+
+For a message that *is* a place, the area Apple sees after "Show map" is
+most of what it says; to keep a place away from Apple, do not tap "Show
+map", or write it as plain words. (The reader's card is Stypo's, ported on
+2026-11-29 from Stypo d46f78b; what MapKit sends was checked in Stecho on
+2026-11-21, not measured for Stecord.)
 
 ## 4. At a glance
 
